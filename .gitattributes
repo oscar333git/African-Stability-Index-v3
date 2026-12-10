@@ -1,0 +1,4 @@
+* text=auto
+
+# Raw files are kept byte for byte, so their SHA-256 still matches data/raw/v2_transfer/README.md on any machine.
+data/raw/** -text
