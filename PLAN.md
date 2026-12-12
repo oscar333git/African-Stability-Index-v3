@@ -31,8 +31,10 @@ for set purposes and every use is logged in [log/AI-log.md](log/AI-log.md).
 | Commit your own work | Re-checks your results independently, with a separate script that never touches yours |
 | Keep AI-suggested code only once you can explain every line in your own comments | Drafts documents only when asked, for you to edit; never writes whole scripts |
 
-Claude set up only the scaffolding: the folders, the copy of v2's data (unchanged), this plan, and empty templates.
-No R code was written for you.
+**Changed on 2026-12-12, at your request:** Claude Code writes the first build autonomously, copying v2's recoding
+logic, so v3 starts from code shown to reproduce v2. Every script is logged in the AI log and marked "to review";
+you review it, may redo the recoding, and log what you change. The table above is the arrangement for your own
+rework from there.
 
 ---
 
@@ -131,17 +133,26 @@ psychometrics is **completeness**, not reliability; and v2's goalposts are **POM
 
 Each phase ends with something that runs and that you can explain. Nothing from a later phase is built early.
 
-### Phase 0: strip down and set up (now)
+### Phase 0: strip down and set up (done, 2026-12-10 and 12)
 
-Done by Claude: this folder and its layout, the unchanged copy of v2's data in `data/raw/v2_transfer/` (see its
-README), this plan, and empty templates for the data dictionary, data audit and AI log.
+This folder and its layout, merged with the course's Final-Project template you copied into the GitHub repo
+(`DataAuditTemplate.Rmd`, `log/AI-log.Rmd`), the unchanged copy of v2's data in `data/raw/v2_transfer/` (see its
+README), and this plan. Decisions D1–D9 agreed on 2026-12-12.
 
-Yours: read this plan, answer the decisions in section 6, open `African-Stability-Index-v3.Rproj`, and add your first
-rows to the AI log.
+### Phase 1: the data backend (built, 2026-12-12; to review)
 
-### Phase 1: the data backend
+The core of v3. Built as `Scripts/transfer_cleaning.R` (tasks 1–2), `Scripts/recoding.R` (v2's recoding),
+`ASI_Analysis.R` (tasks 4–5 and the recoding check) and `Scripts/worldbank_download.R` (task 5). The results:
 
-The core of v3. Every task is a script you write, in order, in `Scripts/`.
+- the recoding reproduces v2's output in all 102,492 state-indicator-years (largest score difference 2.8 × 10⁻¹⁴);
+- Q3: the two growth indicators are computed by v2's formulas (a 3-year mean and a 10-year SD) in the recoding;
+- Q10: 74,464 of 75,107 WDI values are unchanged in the World Bank's release of 2026-11-11; all 643 revisions are in
+  external debt stocks as a share of GNI, which also has 57 new values;
+- the reference year rule (at least 80% of cells with a value) gives 2025, but only because values are carried
+  forward: just 37.6% of 2025's cells were measured that year. The same rule on measured values alone gives 2022
+  (80.1%). Yours to choose.
+
+The tasks as first planned:
 
 **Task 1: read the transferred files** (`data/raw/v2_transfer/`).
 - Q1. How many states, indicators, series and years are there? (For checking: 54 states, 73 indicators, 72 series,
@@ -221,16 +232,18 @@ Publishing (a static Shinylive export, or a server), v2's infrastructure layers,
 
 ---
 
-## 6. Decisions for you
+## 6. Decisions
 
-| # | Decision | Recommendation |
+All nine recommendations were agreed on 2026-12-12.
+
+| # | Decision | Agreed |
 |---|---|---|
-| D1 | Where v3 lives | Here, `C:\Code\African-Stability-Index-v3`, local git only. A private GitHub repo when you're ready; v2 stays live on GitHub Pages until v3 replaces it |
+| D1 | Where v3 lives | `C:\Code\African-Stability-Index-v3`, pushed to `oscar333git/African-Stability-Index-v3` (public; made by you on 2026-12-12). v2 stays live on GitHub Pages until v3 replaces it |
 | D2 | Format of the notes | Your mental health project's set (README, data dictionary, data audit, AI log), not Athena's nine sections and component manifest |
 | D3 | Package versions | `renv` from Phase 1, so the project rebuilds with the same versions |
 | D4 | Which indicators | All 73 transferred as raw values, with v2's construct assignments kept as a starting hypothesis you revise |
 | D5 | The app | Shiny with bslib (both MIT). For the map, mapgl (MapLibre in R, the same engine as v2) can draw both the flat view and the satellite view in one map; check its licence when installing. Fallback: plotly for the flat view, as v1 used |
 | D6 | GPL packages | psych, car, lavaan, rstatix and digest are GPL; shiny, tidyverse, arrow and httr2 are permissive. Athena's "no GPL" rule doesn't fit R's statistics packages. Recommended: use them as installed tools, keep v3's own code MIT |
-| D7 | Choosing states | Click on the map + search list + whole groups, no cap; or keep v2's limit of four highlighted? |
+| D7 | Choosing states | Click on the map + search list + whole groups, no cap |
 | D8 | Group summaries | Unweighted by default (each state once); population weighting as a visible option |
 | D9 | Wider catalogue | Start from the 73; add more of the WDI only when a comparison needs it |

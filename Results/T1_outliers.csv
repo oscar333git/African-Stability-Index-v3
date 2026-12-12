@@ -1,0 +1,47 @@
+"indicator","iso3","name","raw_value","z"
+"aid_received","CAF","Central African Republic",27.2523724328105,3.68976625291222
+"co2_pc","LBY","Libya",8.66457129316627,4.06655180784245
+"co2_pc","SYC","Seychelles",7.23667946668425,3.28982329688953
+"co2_pc","ZAF","South Africa",6.87684962627712,3.09408711369108
+"conflict_displacement","SDN","Sudan",11689.4096561647,4.15787280161357
+"debt_service","MOZ","Mozambique",22.4310169814399,4.08876411747906
+"disaster_displacement","SOM","Somalia",10394.4397328298,6.28278872730694
+"displaced_persons","SDN","Sudan",17647.3501962665,3.32583320590614
+"displaced_persons","SOM","Somalia",17028.9719949983,3.19024735728369
+"domestic_credit_private","ZAF","South Africa",89.4476360173443,3.40152209932876
+"external_debt","MOZ","Mozambique",350.573066715697,5.63596793914585
+"fdi_inflows","GIN","Guinea",27.3881497796204,4.32012509436945
+"fdi_inflows","MOZ","Mozambique",25.7843732918471,4.02527874172446
+"freshwater_withdraw","EGY","Egypt",7750,7.07331940847934
+"gdp_growth_3yr_avg","SDN","Sudan",-13.4444433468274,-5.23955451670464
+"gdp_pc_ppp","SYC","Seychelles",35854.0281615068,3.55094427641607
+"gdp_pc_ppp","MUS","Mauritius",33666.64355884,3.26867489812236
+"gdp_total","ZAF","South Africa",427184325997.307,3.93119457477057
+"gdp_total","EGY","Egypt",365254630179.737,3.26724466423357
+"growth_volatility","LBY","Libya",18.4952536362628,5.32615954584816
+"inflation_5yr_avg","SDN","Sudan",248.950750510379,6.32676809961355
+"intent_homicide","ZAF","South Africa",43.7202551331462,3.80263457536224
+"maternal_mortality","NGA","Nigeria",993,3.38627981397193
+"non_state_deaths","SOM","Somalia",3.93798157279016,5.36380366996699
+"non_state_deaths","SSD","South Sudan",2.96173827947455,3.95245651118981
+"one_sided_deaths","SDN","Sudan",121.510629436287,7.20050696333547
+"ore_metal_exports","COD","Democratic Rep. Congo",76.4511030894726,3.62802708734154
+"ore_metal_exports","ZMB","Zambia",72.9899534292382,3.43511108938361
+"organised_violence_deaths","SDN","Sudan",145.510793424826,7.06628913225045
+"population_total","NGA","Nigeria",237527782,5.01930394348207
+"refugees_hosted","LBY","Libya",7407.90944090377,3.75119457164928
+"refugees_hosted","TCD","Chad",7152.37145065597,3.60429803701905
+"remittances","GMB","The Gambia",23.7880604641355,3.05334270654094
+"reserves_months","LBY","Libya",31.5696640862316,5.27562175908927
+"resource_depletion","COD","Democratic Rep. Congo",33.0940322255891,3.34165672200245
+"resource_rents","LBY","Libya",61.0347089411103,4.12538591475046
+"secondary_gpi","TCD","Chad",0.583090007305145,-3.29742055037648
+"sev_food_insec","SSD","South Sudan",62.9,3.03187831333999
+"state_based_deaths","SDN","Sudan",23.74852907294,5.2905325176178
+"state_based_deaths","SOM","Somalia",15.7468384596712,3.39302439353696
+"trade_openness","DJI","Djibouti",206.296043192215,3.30527576255183
+"undernourishment","SOM","Somalia",56.5,3.29757171532087
+"water_stress","LBY","Libya",817.1428571,6.79790742126115
+"women_in_parliament","RWA","Rwanda",63.75,3.20607212498487
+"youth_share","MUS","Mauritius",14.5371347561795,-3.2063483972566
+"youth_unemployment","DJI","Djibouti",76.766,3.45107004230907

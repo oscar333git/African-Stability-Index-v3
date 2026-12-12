@@ -1,6 +1,7 @@
 # Transferred from ASI v2 (unchanged)
 
-These files were copied on 2026-12-10, byte for byte, from the ASI v2 repository at commit `0a9dee5`. Treat them as
+These files were copied on 2026-12-10 (and the last two in the table on 2026-12-12), byte for byte, from the ASI
+v2 repository at commit `0a9dee5`. Treat them as
 raw data, like the RTRA tables in a survey project: they are read, never edited. Cleaning happens in `Scripts/` and
 writes to `data/clean/`.
 
@@ -11,6 +12,8 @@ writes to `data/clean/`.
 | `groups.yaml` | The African Union's eight Regional Economic Communities with their current members (a compilation made for v1, checked against Wikidata in v2), and the rule v2 used for other organisations | `registry/groups.yaml` |
 | `geo/countries.json` | The 54 member states' borders and label points (Natural Earth 1:50m, public domain), as v2's map draws them | `web/public/geo/countries.json` |
 | `geo/world.json` | Every other country as an outline (Natural Earth, public domain) | `web/public/geo/world.json` |
+| `goalposts.yaml` | v2's frozen recoding bounds for 53 indicators: whether each is logged and with what constant, its outlier bounds and the values beyond them are replaced with, and its fixed anchors (goalposts) for 0–100 scores. Copied 2026-12-12 | `registry/goalposts.yaml` |
+| `v2_panel/observations.csv` | v2's recoded output for every state × indicator × year, 2000–2025 (raw value, provenance, source year, transformed value, 0–100 score, clamped flag). The benchmark `ASI_Analysis.R` checks v3's recoding against. Copied 2026-12-12 | `data/panel/observations.csv` |
 
 Rows in `inputs.csv` by source dataset: WDI (2026-10-08) 75,107; WGI (2026-09-25) 8,674; UCDP Country-Year 26.1
 6,632. Two indicators share one series: `gdp_growth_3yr_avg` and `growth_volatility` are both computed from
@@ -40,6 +43,8 @@ aa9f8b8bcd243d4fe75e6d6b36338a9974e50588693f0dbe2dc821c535d7ee9b  indicators/pil
 9a42519c6d1b3dd1f9e533d79f145636bc13c119349aa65052f84fae338ea57c  indicators/pillar_voi.yaml
 273489738af8655bb2cfbc608b305df207c6ee13439ac86aa977947d436899b6  geo/countries.json
 d8fd6bbdfeb99ed659274989c614f76fa27414854a089c8649926dd25fc0985f  geo/world.json
+3f0c4f8c09e4326aeaed92571220bc15fe897c73901002312c90922b2457bcf5  goalposts.yaml
+ff263367659019c314d3c55dfcbeed5416395f64c8894f5771479c10cacc3b6e  v2_panel/observations.csv
 ```
 
 ## Licences

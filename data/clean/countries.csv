@@ -1,0 +1,55 @@
+"iso3","name","rec_uma","rec_cen_sad","rec_comesa","rec_eac","rec_eccas","rec_ecowas","rec_igad","rec_sadc"
+"DZA","Algeria",1,0,0,0,0,0,0,0
+"AGO","Angola",0,0,0,0,1,0,0,1
+"BEN","Benin",0,1,0,0,0,1,0,0
+"BWA","Botswana",0,0,0,0,0,0,0,1
+"BFA","Burkina Faso",0,1,0,0,0,0,0,0
+"BDI","Burundi",0,0,1,1,1,0,0,0
+"CPV","Cabo Verde",0,0,0,0,0,1,0,0
+"CMR","Cameroon",0,0,0,0,1,0,0,0
+"CAF","Central African Republic",0,1,0,0,1,0,0,0
+"TCD","Chad",0,1,0,0,1,0,0,0
+"COM","Comoros",0,1,1,0,0,0,0,1
+"CIV","Cote d'Ivoire",0,1,0,0,0,1,0,0
+"COD","Democratic Rep. Congo",0,0,1,1,1,0,0,1
+"DJI","Djibouti",0,1,1,0,0,0,1,0
+"EGY","Egypt",0,1,1,0,0,0,0,0
+"GNQ","Equatorial Guinea",0,0,0,0,1,0,0,0
+"ERI","Eritrea",0,1,1,0,0,0,0,0
+"SWZ","Eswatini",0,0,1,0,0,0,0,1
+"ETH","Ethiopia",0,0,1,0,0,0,1,0
+"GAB","Gabon",0,0,0,0,1,0,0,0
+"GHA","Ghana",0,1,0,0,0,1,0,0
+"GIN","Guinea",0,1,0,0,0,1,0,0
+"GNB","Guinea-Bissau",0,1,0,0,0,1,0,0
+"KEN","Kenya",0,0,1,1,0,0,1,0
+"LSO","Lesotho",0,0,0,0,0,0,0,1
+"LBR","Liberia",0,0,0,0,0,1,0,0
+"LBY","Libya",1,1,1,0,0,0,0,0
+"MDG","Madagascar",0,0,1,0,0,0,0,1
+"MWI","Malawi",0,0,1,0,0,0,0,1
+"MLI","Mali",0,1,0,0,0,0,0,0
+"MRT","Mauritania",1,1,0,0,0,0,0,0
+"MUS","Mauritius",0,0,1,0,0,0,0,1
+"MAR","Morocco",1,1,0,0,0,0,0,0
+"MOZ","Mozambique",0,0,0,0,0,0,0,1
+"NAM","Namibia",0,0,0,0,0,0,0,1
+"NER","Niger",0,1,0,0,0,0,0,0
+"NGA","Nigeria",0,1,0,0,0,1,0,0
+"COG","Republic of Congo",0,0,0,0,1,0,0,0
+"RWA","Rwanda",0,0,1,1,0,0,0,0
+"STP","Sao Tome & Principe",0,0,0,0,1,0,0,0
+"SEN","Senegal",0,1,0,0,0,1,0,0
+"SYC","Seychelles",0,0,1,0,0,0,0,1
+"SLE","Sierra Leone",0,1,0,0,0,1,0,0
+"SOM","Somalia",0,1,1,1,0,0,1,0
+"ZAF","South Africa",0,0,0,0,0,0,0,1
+"SSD","South Sudan",0,0,0,1,0,0,1,0
+"SDN","Sudan",0,1,1,0,0,0,0,0
+"TZA","Tanzania",0,0,0,1,0,0,0,1
+"GMB","The Gambia",0,1,0,0,0,1,0,0
+"TGO","Togo",0,1,0,0,0,1,0,0
+"TUN","Tunisia",1,1,1,0,0,0,0,0
+"UGA","Uganda",0,0,1,1,0,0,1,0
+"ZMB","Zambia",0,0,1,0,0,0,0,1
+"ZWE","Zimbabwe",0,0,1,0,0,0,0,1
