@@ -12,6 +12,8 @@ Oscar S-B
   - [2.2.3 UCDP Country-Year Dataset on Organized Violence,
     26.1](#223-ucdp-country-year-dataset-on-organized-violence-261)
   - [2.2.4 Natural Earth countries](#224-natural-earth-countries)
+  - [2.2.5 EOxCloudless 2025 satellite
+    imagery](#225-eoxcloudless-2025-satellite-imagery)
   - [2.3: Investigated and rejected
     sources](#23-investigated-and-rejected-sources)
   - [2.4: What I could not find](#24-what-i-could-not-find)
@@ -55,6 +57,7 @@ only as a benchmark for the transferred values.
 | Worldwide Governance Indicators (WGI), edition 2026-09-25 | The World Bank | CSV (bulk), via v2 | 54 states, 1996-2025 | Yes |
 | UCDP Country-Year Dataset on Organized Violence, version 26.1 | Uppsala Conflict Data Program | CSV, via v2 | 54 states, 1995-2025 | Yes |
 | Natural Earth 1:50m admin-0 countries, v5.1.2 | Natural Earth | GeoJSON, via v2 | the world | Yes (borders) |
+| EOxCloudless 2025 (Sentinel-2 cloudless imagery) | EOX IT Services GmbH | Map tiles, loaded live | the world | Yes (satellite map background only) |
 | WDI through the World Bank API (v2) | The World Bank | API (JSON) | 54 states, 1995 on | Benchmark only (task 3) |
 | ASI v1’s frozen pull of 2026-08-08 | The World Bank, via v1 | Excel | 54 states, 2000-2024 | No, see 2.3 |
 
@@ -171,6 +174,29 @@ simplified for its map; copied into v3 on 2026-12-10.
 **Known problems.** De facto borders, with Western Sahara drawn
 separately; one state is drawn as two shapes.
 
+## 2.2.5 EOxCloudless 2025 satellite imagery
+
+**Producer and authority.** EOX IT Services GmbH, from the European
+Union’s Copernicus Sentinel-2 satellites.
+
+**Original Dataset Purpose.** A cloud-free picture of the Earth for map
+backgrounds.
+
+**Collection method.** Sentinel-2 images from 2025 combined so that each
+place shows a cloud-free view.
+
+**Coverage and resolution.** The world, served to zoom level 15;
+Sentinel-2’s own resolution is 10 m.
+
+**Licence.** CC BY-NC-SA 4.0 (non-commercial, share alike).
+
+**Access.** Not downloaded or stored: the app’s map loads the tiles from
+EOX’s server only when the satellite view is switched on, as v2 did. No
+values are taken from it.
+
+**Known problems.** Non-commercial only, so the satellite view could not
+be part of a commercial use of the app; the flat map does not use it.
+
 ## 2.3: Investigated and rejected sources
 
 **ASI v1’s frozen pull (2026-08-08).** The World Bank series v1 pulled
@@ -202,6 +228,7 @@ it, so v3, like v1 and v2, describes 54 of the 55 member states.
 | WGI | CC BY 4.0 | Yes | Yes, see below |
 | UCDP 26.1 | CC BY 4.0, citing its listed publications | Yes | Yes, see below |
 | Natural Earth | Public domain | No | Yes (credited anyway) |
+| EOxCloudless | CC BY-NC-SA 4.0 | Yes | Yes, on the map |
 
 **Attribution statements.**
 
@@ -213,12 +240,17 @@ it, so v3, like v1 and v2, describes 54 of the 55 member states.
   Pettersson & Öberg (2026), *Journal of Peace Research*; Sundberg &
   Melander (2013), *Journal of Peace Research* 50(4). CC BY 4.0.
 - Made with Natural Earth.
+- EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH
+  (Contains modified Copernicus Sentinel data 2025). CC BY-NC-SA 4.0.
+  Shown on the map whenever the satellite view is on.
 
 ## 3.3: Downstream permissions
 
-Every input is CC BY 4.0 or public domain, so v3’s cleaned data and
-results can be shared under CC BY 4.0 with the attributions above. The
-code is MIT-licensed (`LICENSE`).
+Every input to the data is CC BY 4.0 or public domain, so v3’s cleaned
+data and results can be shared under CC BY 4.0 with the attributions
+above. The code is MIT-licensed (`LICENSE`). The satellite imagery is
+not part of the data or the repository; it is only displayed, under its
+non-commercial licence.
 
 ------------------------------------------------------------------------
 
@@ -290,8 +322,8 @@ December 2026 and committed alongside each stage of work.
 Claude (Opus 5.5, through Claude Code) evaluated v1 and v2 and drafted
 the plan; from 12 December 2026, at my request, it wrote the first build
 (the cleaning, the recoding copied from v2, the descriptive analysis,
-the checks and the first comparison view) and the factual parts of this
-audit. I review each script and may redo the recoding.
+the checks, the first comparison view and the map) and the factual parts
+of this audit. I review each script and may redo the recoding.
 
 ------------------------------------------------------------------------
 

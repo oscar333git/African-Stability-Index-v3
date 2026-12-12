@@ -11,7 +11,9 @@ evaluation of v1 and v2, the phases and the decisions.
 **Status:** phase 1 (the data backend) is built: the clean tables, v2's recoding written again in R, the
 descriptive results, and two checks. The recoding reproduces v2's output in all 102,492 state-indicator-years.
 Phase 2 has a first comparison view (`app/app.R`): any indicator, any selection of states or whole regional
-communities, as a table, over time, or against a second indicator.
+communities, as a table, over time, or against a second indicator. Phase 3's map is beside it: v1's light, flat map
+coloured by the indicator and year, with a switch to v2's satellite view; hover a state for its value and click it
+to add it to the comparison or take it out, as in v2's Data view.
 
 ## Questions
 
@@ -31,9 +33,12 @@ communities, as a table, over time, or against a second indicator.
 | Worldwide Governance Indicators (WGI), 2026-09-25 | The World Bank | CC BY 4.0 |
 | UCDP Country-Year Dataset on Organized Violence, 26.1 | Uppsala Conflict Data Program | CC BY 4.0, citing its listed publications |
 | Natural Earth 1:50m countries | Natural Earth | public domain |
+| EOxCloudless 2025 satellite imagery (map background only, loaded live) | EOX IT Services GmbH | CC BY-NC-SA 4.0 |
 
-All four reached v3 through v2's files, copied unchanged into `data/raw/v2_transfer/` (with their SHA-256). The WDI
-is also pulled again from the World Bank's API, as a benchmark. Details in [DataAuditTemplate.md](DataAuditTemplate.md).
+The first four reached v3 through v2's files, copied unchanged into `data/raw/v2_transfer/` (with their SHA-256).
+The WDI is also pulled again from the World Bank's API, as a benchmark. The satellite imagery is not stored here: the
+map loads it from EOX's tile server when the satellite view is switched on, and credits it on the map. Details in
+[DataAuditTemplate.md](DataAuditTemplate.md).
 
 ## How to run this project
 
@@ -41,18 +46,22 @@ is also pulled again from the World Bank's API, as a benchmark. Details in [Data
 2. Install the packages:
 
 ```r
-install.packages(c("yaml", "jsonlite", "psych", "correlation", "ggplot2", "tidyverse", "shiny", "bslib"))
+install.packages(c("yaml", "jsonlite", "psych", "correlation", "ggplot2", "tidyverse", "shiny", "bslib", "sf",
+                   "mapgl"))
 ```
 
 3. Run `Scripts/transfer_cleaning.R`. It turns v2's files in `data/raw/v2_transfer/` into `countries`, `indicators`
    and `observations` in `data/clean/`.
 4. Run `Scripts/recoding.R`. It recodes every indicator the way v2 did into `data/clean/indicator_panel`.
-5. *(Optional, needs the internet)* Run `Scripts/worldbank_download.R`. It pulls the WDI series again from the World
+5. Run `Scripts/map_geometry.R`. It turns v2's borders into the map's shapes (`map_states`, `map_islands`,
+   `map_world`) in `data/clean/`.
+6. *(Optional, needs the internet)* Run `Scripts/worldbank_download.R`. It pulls the WDI series again from the World
    Bank's API into `data/raw/worldbank_api/`. The pull of 2026-12-12 is already there, so you can skip this step.
-6. Run `ASI_Analysis.R`. It describes the data, runs the two checks, saves the result tables to `Results/` and the
+7. Run `ASI_Analysis.R`. It describes the data, runs the two checks, saves the result tables to `Results/` and the
    graphs to `images/`.
-7. Open `app/app.R` and click **Run App** (or run `shiny::runApp("app")`) for the comparison view. It reads only
-   `data/clean/`, so steps 3–4 must have run first (their outputs are already committed).
+8. Open `app/app.R` and click **Run App** (or run `shiny::runApp("app")`) for the comparison view and map. It reads
+   only `data/clean/`, so steps 3–5 must have run first (their outputs are already committed). The satellite view
+   needs the internet.
 
 Package versions are recorded with renv (`renv.lock`): `renv::restore()` installs exactly those versions.
 
@@ -63,11 +72,11 @@ data/raw/v2_transfer/   v2's indicator values, registry, goalposts, groupings, b
                         copied unchanged (see its README)
 data/raw/worldbank_api/ the WDI pulled again from the World Bank's API (benchmark only)
 data/clean/             cleaned outputs (.csv for sharing, .rds keeps R types)
-Scripts/                settings, cleaning, recoding and download scripts
+Scripts/                settings, cleaning, recoding, map-shape and download scripts
 Results/                result tables (.csv) made by ASI_Analysis.R
 images/                 graphs made by ASI_Analysis.R
 log/                    AI use log
-app/app.R               the comparison view (Shiny)
+app/app.R               the comparison view and map (Shiny, mapgl)
 ASI_Analysis.R          descriptive statistics, the two checks and the graphs
 DATA_DICTIONARY.md      every variable in the cleaned data
 DataAuditTemplate.Rmd   sources, licences, harms and stewardship (rendered to DataAuditTemplate.md)
@@ -99,6 +108,8 @@ All tables are made and saved by `ASI_Analysis.R`.
 - Values carried forward (up to 5 years) repeat an older measurement; `provenance` marks every one.
 - The 0–100 scores use v2's frozen anchors, set in October 2026.
 - The constructs are v2's assignments, a hypothesis not yet tested; nothing is scored by construct.
+- The map's colours for published values are fifths of the states with a value in that year, so the same colour
+  can mean a different value in another year; the 0–100 score uses fixed fifths, which do compare across years.
 
 ## AI use
 

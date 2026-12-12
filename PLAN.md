@@ -150,7 +150,8 @@ The core of v3. Built as `Scripts/transfer_cleaning.R` (tasks 1–2), `Scripts/r
   external debt stocks as a share of GNI, which also has 57 new values;
 - the reference year rule (at least 80% of cells with a value) gives 2025, but only because values are carried
   forward: just 37.6% of 2025's cells were measured that year. The same rule on measured values alone gives 2022
-  (80.1%). Yours to choose.
+  (80.1%). Your answer on 2026-12-12: "Go with defaults", so both stay as built: the descriptives use 2025 (the rule
+  with carried-forward values) and the app opens on 2022 (the rule on measured values).
 
 The tasks as first planned:
 
@@ -193,8 +194,10 @@ a searchable list or a whole REC at once, all 54, or clear, with no cap; the tab
 how, and the selection's mean and median with its n), lines over time (hollow points carried forward; past eight
 states, grey lines with the selection's mean), and the relation view (all states in grey, the selection in blue,
 Pearson r with n). Group summaries are unweighted, with population weighting as a visible option. Colours are the
-dataviz skill's validated palette, and each state keeps its colour while others are added or removed. Choosing
-states on the map waits for phase 3.
+dataviz skill's validated palette, and each state keeps its colour while others are added or removed. On
+2026-12-12 you asked that states can also be added by clicking them where they are hovered, as in v2's Data view:
+a click on the map (phase 3) or on a point in the relation view adds the state, or takes it out if it is already
+chosen. The sidebar shows how many of the 54 are chosen.
 
 The plan as first written:
 
@@ -206,7 +209,25 @@ The plan as first written:
 - **Group summaries:** each state counts once (unweighted mean and median, with the n of states that have a value);
   population weighting only as a choice the reader makes and sees.
 
-### Phase 3: the map
+### Phase 3: the map (first version built, 2026-12-12; to review)
+
+Built beside the comparison view, as v2's Data view had it, with mapgl 0.5.2 (MIT; MapLibre, v2's map engine).
+`Scripts/map_geometry.R` turns v2's Natural Earth borders into the map's shapes. Built so far:
+
+- v1's look: pale sea, white land with grey outlines, the 54 states coloured by the chosen indicator and year (the
+  sidebar's year slider), grey for no value. Colours are the dataviz skill's sequential blue in five steps, darker
+  for higher. Published values are split into fifths of the states with a value that year; the 0–100 score into
+  fixed fifths (0–20 … 80–100), which compare across years. The legend gives each colour's range and the count with
+  no value, and says when an indicator is reverse-keyed.
+- Hover a state for its name, value and the year it was measured (or carried forward from); click it to add it to
+  the comparison or take it out. Chosen states are outlined.
+- The five states under 5,000 km² (Cabo Verde, Comoros, Mauritius, São Tomé and Príncipe, Seychelles) are also drawn
+  as dots at Natural Earth's label points, so they can be seen and clicked (v1 left islands out; see the fair
+  treatment rule).
+- A switch to v2's satellite view: EOxCloudless 2025 imagery (CC BY-NC-SA 4.0, credited on the map) on a globe, with
+  the states' colours over it.
+
+The plan as first written:
 
 - v1's look by default: light, flat, the 54 states coloured by the chosen indicator and year, the rest of the world
   as pale outlines, grey for no value, a year slider for the whole map.
@@ -250,8 +271,8 @@ All nine recommendations were agreed on 2026-12-12.
 | D2 | Format of the notes | Your mental health project's set (README, data dictionary, data audit, AI log), not Athena's nine sections and component manifest |
 | D3 | Package versions | `renv` from Phase 1, so the project rebuilds with the same versions |
 | D4 | Which indicators | All 73 transferred as raw values, with v2's construct assignments kept as a starting hypothesis you revise |
-| D5 | The app | Shiny with bslib (both MIT). For the map, mapgl (MapLibre in R, the same engine as v2) can draw both the flat view and the satellite view in one map; check its licence when installing. Fallback: plotly for the flat view, as v1 used |
-| D6 | GPL packages | psych, car, lavaan, rstatix and digest are GPL; shiny, tidyverse, arrow and httr2 are permissive. Athena's "no GPL" rule doesn't fit R's statistics packages. Recommended: use them as installed tools, keep v3's own code MIT |
+| D5 | The app | Shiny with bslib (both MIT). For the map, mapgl (MapLibre in R, the same engine as v2) can draw both the flat view and the satellite view in one map; check its licence when installing. Fallback: plotly for the flat view, as v1 used. Installed 2026-12-12: mapgl 0.5.2, MIT |
+| D6 | GPL packages | psych, car, lavaan, rstatix and digest are GPL; shiny, tidyverse, arrow and httr2 are permissive. Athena's "no GPL" rule doesn't fit R's statistics packages. Recommended: use them as installed tools, keep v3's own code MIT. The map's packages (2026-12-12): mapgl, wk, geojsonsf and htmlwidgets are MIT; sf is GPL-2 or MIT; s2 is Apache 2.0; terra, units, classInt, e1071, proxy and png are GPL, used the same way |
 | D7 | Choosing states | Click on the map + search list + whole groups, no cap |
 | D8 | Group summaries | Unweighted by default (each state once); population weighting as a visible option |
 | D9 | Wider catalogue | Start from the 73; add more of the WDI only when a comparison needs it |

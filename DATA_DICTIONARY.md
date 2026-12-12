@@ -2,7 +2,7 @@
 
 This file explains the cleaned data in `data/clean/`. There are four tables. Three come straight from v2's files
 (`Scripts/transfer_cleaning.R`) and keep every value as published; the fourth, `indicator_panel`, is v2's recoding
-of them, written again in R (`Scripts/recoding.R`).
+of them, written again in R (`Scripts/recoding.R`). Three shape files for the map are described in section 5.
 
 Every table is saved as a `.csv` and an `.rds`. The `.rds` keeps R's types (integers, logicals) when it is loaded.
 
@@ -76,7 +76,20 @@ output in every cell (`Results/T2_v2_check.csv`).
 
 ---
 
-## 5. Challenges when comparing
+## 5. The map's shapes
+
+`Scripts/map_geometry.R` makes three shape files for the map from v2's Natural Earth borders (public domain). They
+are saved as `.rds` only (shapes, read with the `sf` package); no values are in them.
+
+| File | One row per | Variables | How it was made |
+|---|---|---|---|
+| `map_states` | shape of a state (55 rows: Somalia is two shapes) | `iso3`, `name`, `geometry` | The 54 states' shapes from `geo/countries.json`; names from `countries`. Western Sahara is not among the 54 and is drawn as other land |
+| `map_islands` | state under 5,000 km² (5 rows) | `iso3`, `name`, `geometry` (a point) | Area measured on an Africa Albers equal-area projection; the point is Natural Earth's label point. Cabo Verde, Comoros, Mauritius, São Tomé and Príncipe, Seychelles |
+| `map_world` | country (186 rows) | `iso3`, `geometry` | Every shape in `geo/world.json`, drawn pale beneath the 54 |
+
+---
+
+## 6. Challenges when comparing
 
 - **The latest years are thin.** National data reach the WDI with a lag. In 2025, only 87.9% of state-indicator
   cells have a value, and much of that is carried forward (`Results/T1_completeness_by_year.csv`).
