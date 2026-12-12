@@ -186,9 +186,17 @@ The tasks as first planned:
 **Done when** running the scripts in order rebuilds `data/clean/` and `Results/` from `data/raw/`, and the dictionary
 and audit describe every column.
 
-### Phase 2: the comparison view
+### Phase 2: the comparison view (first version built, 2026-12-12; to review)
 
-v2's Data tab, rebuilt in R (Shiny), reading only `data/clean/`.
+`app/app.R`. Built so far: the indicator picker grouped by construct; published value or 0–100 score; states from
+a searchable list or a whole REC at once, all 54, or clear, with no cap; the table (value, the year it was measured,
+how, and the selection's mean and median with its n), lines over time (hollow points carried forward; past eight
+states, grey lines with the selection's mean), and the relation view (all states in grey, the selection in blue,
+Pearson r with n). Group summaries are unweighted, with population weighting as a visible option. Colours are the
+dataviz skill's validated palette, and each state keeps its colour while others are added or removed. Choosing
+states on the map waits for phase 3.
+
+The plan as first written:
 
 - **Choosing states.** The tweak you asked for. Proposed: choose states on the map, from a searchable list, or a
   whole published group at once, then add or remove single states. The selection is always listed, with its n. No

@@ -10,6 +10,8 @@ evaluation of v1 and v2, the phases and the decisions.
 
 **Status:** phase 1 (the data backend) is built: the clean tables, v2's recoding written again in R, the
 descriptive results, and two checks. The recoding reproduces v2's output in all 102,492 state-indicator-years.
+Phase 2 has a first comparison view (`app/app.R`): any indicator, any selection of states or whole regional
+communities, as a table, over time, or against a second indicator.
 
 ## Questions
 
@@ -39,7 +41,7 @@ is also pulled again from the World Bank's API, as a benchmark. Details in [Data
 2. Install the packages:
 
 ```r
-install.packages(c("yaml", "jsonlite", "psych", "correlation", "ggplot2", "tidyverse"))
+install.packages(c("yaml", "jsonlite", "psych", "correlation", "ggplot2", "tidyverse", "shiny", "bslib"))
 ```
 
 3. Run `Scripts/transfer_cleaning.R`. It turns v2's files in `data/raw/v2_transfer/` into `countries`, `indicators`
@@ -49,6 +51,10 @@ install.packages(c("yaml", "jsonlite", "psych", "correlation", "ggplot2", "tidyv
    Bank's API into `data/raw/worldbank_api/`. The pull of 2026-12-12 is already there, so you can skip this step.
 6. Run `ASI_Analysis.R`. It describes the data, runs the two checks, saves the result tables to `Results/` and the
    graphs to `images/`.
+7. Open `app/app.R` and click **Run App** (or run `shiny::runApp("app")`) for the comparison view. It reads only
+   `data/clean/`, so steps 3–4 must have run first (their outputs are already committed).
+
+Package versions are recorded with renv (`renv.lock`): `renv::restore()` installs exactly those versions.
 
 ## Folder layout
 
@@ -61,6 +67,7 @@ Scripts/                settings, cleaning, recoding and download scripts
 Results/                result tables (.csv) made by ASI_Analysis.R
 images/                 graphs made by ASI_Analysis.R
 log/                    AI use log
+app/app.R               the comparison view (Shiny)
 ASI_Analysis.R          descriptive statistics, the two checks and the graphs
 DATA_DICTIONARY.md      every variable in the cleaned data
 DataAuditTemplate.Rmd   sources, licences, harms and stewardship (rendered to DataAuditTemplate.md)
