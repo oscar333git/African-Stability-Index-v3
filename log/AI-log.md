@@ -1,17 +1,39 @@
 # AI-log
 
-Every use of AI in this project gets a row, committed with the work it relates to.
+2026-12-12
+
+# Instructions
+
+Remember to use this to log your project process every time you use AI.
+Each time you add a row, commit it, with relevant notes about updating
+the log. This allows me to be able to see how you worked through
+problems if using LLMs.
+
+------------------------------------------------------------------------
 
 # How AI is used in this project
 
-The statistics and the R code are written by hand. AI is used for set purposes only: planning, explaining concepts
-and syntax, finding sources and licences, reviewing scripts (read-only), and independently re-checking results. An
-AI-suggested line of code is kept only once it can be explained in my own comments.
+AI is used for set purposes: planning, explaining concepts and syntax,
+finding sources and licences, reviewing scripts, and independently
+re-checking results.
 
----
+From 12 December 2026 the first build is written by Claude Code at my
+request, copying v2’s recoding logic, so that v3 starts from code that
+is shown to reproduce v2’s values. I review every script, may redo the
+recoding, and log what I change. “To review” in the last column marks
+work I have not reviewed yet.
+
+------------------------------------------------------------------------
 
 # AI Log
 
-|Date|Stage|Tool|What I asked|What I did with it|
-|-|-|-|-|-|
-|2026-12-10|Planning|Claude (Opus 5.5)|Evaluate v1 and v2, plan v3 in R, set up the folders and copy v2's indicator data across unchanged; no analysis code| |
+| Date | Stage | Tool | What I asked | What I did with it |
+|----|----|----|----|----|
+| 2026-12-10 | Planning | Claude (Opus 5.5) | Evaluate v1 and v2, plan v3 in R, set up the folders and copy v2’s indicator data across unchanged; no analysis code | To review |
+| 2026-12-12 | Set-up | Claude (Opus 5.5) | Merge the course Final-Project template I copied into the GitHub repo with the v3 scaffold, keeping the template’s layout (the .Rmd data audit and AI log, the clean-data placeholder) and the layout of my mental health project | To review |
+| 2026-12-12 | Data transfer | Claude (Opus 5.5) | Copy v2’s frozen goalposts and v2’s recoded output (the benchmark for the recoding check) into `data/raw/v2_transfer/`, unchanged, with their SHA-256 | To review |
+| 2026-12-12 | Cleaning | Claude (Opus 5.5) | Write `Scripts/study_variables.R` (shared settings) and `Scripts/transfer_cleaning.R` (three clean tables: countries, the indicator codebook, observations as published) | To review |
+| 2026-12-12 | Recoding | Claude (Opus 5.5) | Write `Scripts/recoding.R`, copying v2’s recoding logic: the yearly window with up to 5 years carried forward, the parity fold, rates per 100,000, logs, outlier caps and 0-100 POMP scores against v2’s frozen anchors; no construct or composite scores | To review |
+| 2026-12-12 | Analysis | Claude (Opus 5.5) | Write `ASI_Analysis.R`: task 1 describes the data (completeness, state coverage, distributions, outliers, correlations within each planned construct); task 2 checks the recoding against v2’s output | To review |
+| 2026-12-12 | Validation | Claude (Opus 5.5) | Write `Scripts/worldbank_download.R` and task 3 of `ASI_Analysis.R`: re-pull every WDI series from the World Bank’s API and compare it with the transferred values | To review |
+| 2026-12-12 | Documentation | Claude (Opus 5.5) | Fill `DATA_DICTIONARY.md` and the factual parts of `DataAuditTemplate.Rmd`, update the README and PLAN | To review |
