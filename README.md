@@ -13,7 +13,10 @@ descriptive results, and two checks. The recoding reproduces v2's output in all 
 Phase 2 has a first comparison view (`app/app.R`): any indicator, any selection of states or whole regional
 communities, as a table, over time, or against a second indicator. Phase 3's map is beside it: v1's light, flat map
 coloured by the indicator and year, with a switch to v2's satellite view; hover a state for its value and click it
-to add it to the comparison or take it out, as in v2's Data view.
+to add it to the comparison or take it out, as in v2's Data view. Phase 4 adds a page for each state (v1's country
+profile, minimal): its 73 indicators grouped by planned construct, each with its value, the year it was measured,
+its source, the publisher's note on that value, and a small chart over time against the median of the 54 states. A
+state's name in the comparison table opens its page; an indicator's name on the page opens it in the comparison.
 
 ## Questions
 
@@ -59,7 +62,8 @@ install.packages(c("yaml", "jsonlite", "psych", "correlation", "ggplot2", "tidyv
    Bank's API into `data/raw/worldbank_api/`. The pull of 2026-12-12 is already there, so you can skip this step.
 7. Run `ASI_Analysis.R`. It describes the data, runs the two checks, saves the result tables to `Results/` and the
    graphs to `images/`.
-8. Open `app/app.R` and click **Run App** (or run `shiny::runApp("app")`) for the comparison view and map. It reads
+8. Open `app/app.R` and click **Run App** (or run `shiny::runApp("app")`) for the comparison view, the map and the
+   country pages. It reads
    only `data/clean/`, so steps 3–5 must have run first (their outputs are already committed). The satellite view
    needs the internet.
 
@@ -76,7 +80,7 @@ Scripts/                settings, cleaning, recoding, map-shape and download scr
 Results/                result tables (.csv) made by ASI_Analysis.R
 images/                 graphs made by ASI_Analysis.R
 log/                    AI use log
-app/app.R               the comparison view and map (Shiny, mapgl)
+app/app.R               the comparison view, the map and the country pages (Shiny, mapgl)
 ASI_Analysis.R          descriptive statistics, the two checks and the graphs
 DATA_DICTIONARY.md      every variable in the cleaned data
 DataAuditTemplate.Rmd   sources, licences, harms and stewardship (rendered to DataAuditTemplate.md)
@@ -110,6 +114,9 @@ All tables are made and saved by `ASI_Analysis.R`.
 - The constructs are v2's assignments, a hypothesis not yet tested; nothing is scored by construct.
 - The map's colours for published values are fifths of the states with a value in that year, so the same colour
   can mean a different value in another year; the 0–100 score uses fixed fifths, which do compare across years.
+- Thirteen "published values" are derived from a published series by a stated formula (counts per 100,000 people,
+  3- and 5-year means, a 10-year SD, gender parity folded onto 1); the table and the country page say which.
+- The median on a country page includes values carried forward, as the map does.
 
 ## AI use
 

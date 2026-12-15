@@ -1,6 +1,6 @@
 # African Stability Index v3: Project Overview and Data Source Audit
 Oscar S-B
-2026-12-12
+2026-12-15
 
 - [1: Project Overview](#1-project-overview)
 - [2: Data Sources](#2-data-sources)
@@ -322,8 +322,9 @@ December 2026 and committed alongside each stage of work.
 Claude (Opus 5.5, through Claude Code) evaluated v1 and v2 and drafted
 the plan; from 12 December 2026, at my request, it wrote the first build
 (the cleaning, the recoding copied from v2, the descriptive analysis,
-the checks, the first comparison view and the map) and the factual parts
-of this audit. I review each script and may redo the recoding.
+the checks, the first comparison view, the map and the country page) and
+the factual parts of this audit. I review each script and may redo the
+recoding.
 
 ------------------------------------------------------------------------
 

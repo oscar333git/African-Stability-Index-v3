@@ -222,7 +222,7 @@ AI has been used on this project.
 
 **AI log:** [`log/AI-log.md`](log/AI-log.md), maintained from 10 December 2026 and committed alongside each stage of work.
 
-Claude (Opus 5.5, through Claude Code) evaluated v1 and v2 and drafted the plan; from 12 December 2026, at my request, it wrote the first build (the cleaning, the recoding copied from v2, the descriptive analysis, the checks, the first comparison view and the map) and the factual parts of this audit. I review each script and may redo the recoding.
+Claude (Opus 5.5, through Claude Code) evaluated v1 and v2 and drafted the plan; from 12 December 2026, at my request, it wrote the first build (the cleaning, the recoding copied from v2, the descriptive analysis, the checks, the first comparison view, the map and the country page) and the factual parts of this audit. I review each script and may redo the recoding.
 
 -----
 

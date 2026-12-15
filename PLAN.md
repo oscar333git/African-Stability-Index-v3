@@ -234,10 +234,30 @@ The plan as first written:
 - A switch to v2's satellite view: EOX Sentinel-2 cloudless imagery (CC BY-NC-SA 4.0, credited on the map).
 - Clicking a state adds it to the comparison.
 
-### Phase 4: the country page
+### Phase 4: the country page (first version built, 2026-12-15; to review)
 
-v1's full-page profile, minimal: the state's indicators grouped by planned construct, each with its raw value, year
-and source, and a small chart over time. Facts (v2's checked History) can be transferred then.
+The app now has two pages, Compare and Country. Built so far, in `app/app.R`:
+
+- Choose a state (searchable, all 54) and a year (its own slider; opening a page from Compare carries Compare's
+  year over). The page names the state's regional economic communities and counts, for that year, how many of the
+  73 indicators were measured, carried forward, or have no value (data completeness).
+- Eight cards, one per planned construct, each with its own counts. Each indicator gives its value in the year, the
+  year it was measured (or carried forward from), its 0–100 score where it is scored, the median of the states with
+  a value, its publisher, release and series code, whether it is retained or auxiliary and reverse-keyed, the
+  publisher's own note on that value where there is one (for example "ITU estimate." or an uncertainty bound), and,
+  for the 13 derived indicators, the formula.
+- A small chart over time per indicator: the state's line (hollow points carried forward, gaps missing), the median
+  of the states with a value behind it, the chosen year marked; hover a year for its values.
+- Links between the pages: a state's name in the Compare table opens its page; an indicator's name on the page opens
+  it in Compare in the page's year, with the state added; a button adds the state to the comparison or takes it out.
+- No composite score, pillar scores or ranks (held for phase 5).
+
+Not built: v2's checked History. Its facts (COLDAT colonial records, Wikidata) would be new sources for v3, with
+their own licences to record, so they wait for your decision (see "Later, only when chosen").
+
+The plan as first written: v1's full-page profile, minimal: the state's indicators grouped by planned construct,
+each with its raw value, year and source, and a small chart over time. Facts (v2's checked History) can be
+transferred then.
 
 ### Phase 5: measurement model and composite (held; you lead)
 
